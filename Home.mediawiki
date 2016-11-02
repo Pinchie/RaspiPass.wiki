@@ -17,13 +17,13 @@ RaspiPass is a means of accessing [http://en-americas-support.nintendo.com/app/a
 
 # Download the latest zipped image from the Dropbox directory
 # Download and run Win32 Disk Imager (Windows) or ApplePi-Baker (Mac)
-# Extract the .img file from the zipped image file
+# If running Windows, extract the .img file from the zipped image file
 # Insert a Micro-SD card 2Gb or larger
 
 == Write Image - Windows ==
 
 # Open Win32 Disk Imager
-# Click the "Open" icon and select the .img file extracted in step 3
+# Click the "Open" icon and select the .img file extracted earlier
 # Select your Micro-SD's drive letter from the drop-down
 # Click the "Write" button to write the image to the selected drive
 # Once complete, close Win32 Disk Imager and safely eject your Micro-SD
@@ -32,7 +32,8 @@ RaspiPass is a means of accessing [http://en-americas-support.nintendo.com/app/a
 
 # Open ApplePi-Baker
 # Select your Micro-SD in the left of the window
-# Click the "..." button in the Restore section of the window, and select the .img file extracted in step 3
+# Select "Prep for NOOBS" to format the card
+# Click the "..." button in the Restore section of the window, and select the RaspiPass file downloaded earlier
 # Click the "Restore" button to write the image to the selected drive
 # Once complete, close ApplePi-Baker and safely eject your Micro-SD
 
