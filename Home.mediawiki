@@ -22,7 +22,8 @@ RaspiPass is a means of accessing [http://en-americas-support.nintendo.com/app/a
 # Select your Micro-SD's drive letter from the drop-down
 # Click the "Write" button to write the image to the selected drive
 # Once complete, close Win32 Disk Imager and safely eject your Micro-SD
-# Insert the Micro-SD card into your powered-down Raspberry Pi 3 and turn on
+# Insert the Micro-SD card into your powered-down Raspberry Pi 3
+# Make sure the Raspberry Pi has an ethernet cable connected, and turn it on
 # Allow the device to boot up (first boot may take a little while as it does some storage fiddling)
 # Open http://raspipass/ to access the Web GUI and adjust settings as desired
 
