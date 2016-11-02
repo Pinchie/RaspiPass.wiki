@@ -27,4 +27,4 @@ RaspiPass is a means of accessing [StreetPass Relay](http://en-americas-support.
 11. Allow the device to boot up (first boot may take a little while as it does some storage fiddling)
 12. Open [http://raspipass/](http://raspipass/) to access the Web GUI and adjust settings as desired
 
-From here the device should run automatically. You can force the script to start or stop using the buttons under the Administration tab in the Web GUI.
+From here the device should run automatically. You can force the script to start, or shut down the device by using the buttons under the "Admin Tasks" tab in the Web GUI.
