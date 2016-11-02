@@ -1,4 +1,5 @@
-# RaspiPass - Homepass Software for the Raspberry Pi 3
+![](http://i.imgur.com/J2qxUOz.png)
+# Homepass Software for the Raspberry Pi 3
 
 ## About RaspiPass
 
