@@ -13,19 +13,34 @@ RaspiPass is a means of accessing [http://en-americas-support.nintendo.com/app/a
 
 = Installation =
 
-# Download the latest zipped image from Dropbox (link on right)
-# Download Win32 Disk Imager and/or 7-Zip if required
+== Download & Prepare ==
+
+# Download the latest zipped image from the Dropbox directory
+# Download and run Win32 Disk Imager (Windows) or ApplePi-Baker (Mac)
 # Extract the .img file from the zipped image file
 # Insert a Micro-SD card 2Gb or larger
+
+== Write Image - Windows ==
+
 # Open Win32 Disk Imager
 # Click the "Open" icon and select the .img file extracted in step 3
 # Select your Micro-SD's drive letter from the drop-down
 # Click the "Write" button to write the image to the selected drive
 # Once complete, close Win32 Disk Imager and safely eject your Micro-SD
-# Insert the Micro-SD card into your powered-down Raspberry Pi 3
-# Make sure the Raspberry Pi has an ethernet cable connected, and turn it on
-# Allow the device to boot up (first boot may take a little while as it does some storage fiddling)
-# Open http://raspipass/ to access the Web GUI and adjust settings as desired
 
+== Write Image - Mac ==
 
+# Open ApplePi-Baker
+# Select your Micro-SD in the left of the window
+# Click the "..." button in the Restore section of the window, and select the .img file extracted in step 3
+# Click the "Restore" button to write the image to the selected drive
+# Once complete, close ApplePi-Baker and safely eject your Micro-SD
+
+== Start RaspiPass ==
+
+# Insert the Micro-SD card into your powered-down Raspberry Pi 3 (with ethernet connected) and turn on
+# Allow the device to boot up (the first boot may take a little while as it may need to perform some initial storage fiddling)
+# Open [http://raspipass/] to access the Web GUI and adjust settings as desired
+
+== Operation == 
 From here the device should run automatically. You can force the script to start, or shut down the device by using the buttons under the "Admin Tasks" tab in the Web GUI.
