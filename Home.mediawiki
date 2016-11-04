@@ -4,7 +4,7 @@ __TOC__
 
 RaspiPass is a means of accessing [http://en-americas-support.nintendo.com/app/answers/detail/a_id/709/~/streetpass-relay-overview StreetPass Relay] points from your home, allowing you to send and receive StreetPass hits all over the world. It uses a method commonly known as *Homepass* to emulate an existing StreetPass Relay access point, and exchange hits with Nintendo's servers.
 
-Previous version of RaspiPass existed for the Raspberry Pi 1 and 2 but relied on an external USB wireless network adapter., and were only distributed to friends as complete units.  With the release of the Raspberry Pi 3 and it's on-board wifi adapter, RaspiPass as it's known today was created. It was the first of its kind written specifically for the Raspberry Pi 3, intended to be a single unit without any need of peripherals.
+Previous versions of RaspiPass existed for the Raspberry Pi 1 and 2 but relied on an external USB wireless network adapter, and these were only distributed to friends as complete units with compatible wifi dongles.  With the release of the Raspberry Pi 3 and it's on-board wifi adapter, RaspiPass as it's known today was created. It was the first of its kind written specifically for the Raspberry Pi 3, intended to be a single unit without any need of peripherals.
 
 = Features =
 
