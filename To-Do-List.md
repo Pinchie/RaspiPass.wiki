@@ -1,6 +1,7 @@
-* Ability to use varying SSIDs (csv list of MAC,SSID) - requires generation of hostapd on run
-* Placement of dynamic files (incl. logs and hostapd config) in memory space instead of SD
-* Versioning system & update check from web GUI (in progress)
+* ~~Ability to use varying SSIDs (csv list of MAC,SSID) - requires generation of hostapd on run~~ (accidentally released 0.7.2 - still in testing)
+* ~~Placement of dynamic files (incl. logs and hostapd config) in memory space instead of SD~~ (in testing)
+* ~~Versioning system & update check from web GUI (in progress)~~ (released 0.7.2)
+* Improvements to update script
 * Installation script to set up users & directories
     * This will allow downloading of git repo and installation without having to download RaspiPass image
     * Will need to install necessary packages (eg macchanger, hostapd, randomize-lines, apache2, php)
