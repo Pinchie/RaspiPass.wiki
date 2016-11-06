@@ -1,4 +1,4 @@
-= Web GUI-only =
+## Web GUI-only
 * Make the webpage prettier
 * Create documentation for CSS definitions
 * Re-order html directory with subdirectories?
@@ -9,15 +9,15 @@
 * Add a force update page (linked from admin tasks, or perhaps a hidden function?)
 * Reset to defaults option on configuration tab - use US as default? Use existing /git/scripts/set_defaults.sh script?
 
-= Code-side =
+## Code-side
 * Update task should switch to master before proceeding, and should warn of this!
-* csv list of files used by copy_to_sysdirs.sh to be referenced instead of manually set file-by-file within the script - as new non-GUI files come in it's getting harder to keep track of these mid-script. while loop w/IFS should handle this - save in /git/scripts as it's not required by any actual RaspiPass process
+* csv list of files and their numeric permisioned, for use by copy_to_sysdirs.sh instead of being manually set file-by-file within the script - as new non-GUI files come in it's getting harder to keep track of these mid-script. There aren't too many now, but that's even more reason to do it now. While loop w/IFS should handle this - save in /git/scripts as it's not required by any actual RaspiPass process
 * ~~Ability to use varying SSIDs (csv list of MAC,SSID) - requires generation of hostapd on run~~ (accidentally released 0.7.2 - still in testing on working tree)
 * ~~Placement of dynamic files (incl. logs and hostapd config) in memory space instead of SD~~ (in testing on working tree)
 * ~~Versioning system & update check from web GUI (in progress)~~ (released 0.7.2 in early form)
 * Improvements to update script
 
-= Haven't figured out yet (could use a hand) =
+## Haven't figured out yet (could use a hand)
 * Installation script to set up users & directories
     * This will allow downloading of git repo and installation without having to download RaspiPass image
     * Will need to install necessary packages (eg macchanger, hostapd, randomize-lines, apache2, php)
