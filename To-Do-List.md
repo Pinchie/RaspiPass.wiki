@@ -5,6 +5,7 @@
 * Add changelog reading to update page (array already read in version file - print lines into a pretty box)
 * Add some descriptive info to update page
 * Allow updating from different branches?
+* Refresh button on log viewer page
 * Add a nice "Processing...." screen for executed WebGUI scripts, eg config saving, updating, starting AP. Should delay for a few seconds, then force a hard redirect back to index.php
 * Add a force update page (linked from admin tasks, or perhaps a hidden function?)
 * Reset to defaults option on configuration tab - use US as default? Use existing /git/scripts/set_defaults.sh script?
