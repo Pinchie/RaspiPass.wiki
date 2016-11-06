@@ -1,4 +1,6 @@
-* Versioning system & update check from web GUI (can it check details of files in repo? Can just add a version file and check that)
+* Ability to use varying SSIDs (csv list of MAC,SSID) - requires generation of hostapd on run
+* Placement of dynamic files (incl. logs and hostapd config) in memory space instead of SD
+* Versioning system & update check from web GUI (in progress)
 * Installation script to set up users & directories
     * This will allow downloading of git repo and installation without having to download RaspiPass image
     * Will need to install necessary packages (eg macchanger, hostapd, randomize-lines, apache2, php)
