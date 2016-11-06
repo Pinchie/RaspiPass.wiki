@@ -12,7 +12,7 @@
 
 ## Code-side
 * Update task should switch to master before proceeding, and should warn of this!
-* csv list of files and their numeric permisioned, for use by copy_to_sysdirs.sh instead of being manually set file-by-file within the script - as new non-GUI files come in it's getting harder to keep track of these mid-script. There aren't too many now, but that's even more reason to do it now. While loop w/IFS should handle this - save in /git/scripts as it's not required by any actual RaspiPass process
+* csv list of files and their numeric permisions, for use by copy_to_sysdirs.sh instead of being manually set file-by-file within the script - as new non-GUI files come in it's getting harder to keep track of these mid-script. There aren't too many now, but that's even more reason to do it now. While loop w/IFS should handle this - save in /git/scripts as it's not required by any actual RaspiPass process
 * ~~Ability to use varying SSIDs (csv list of MAC,SSID) - requires generation of hostapd on run~~ (accidentally released 0.7.2 - still in testing on working tree)
 * ~~Placement of dynamic files (incl. logs and hostapd config) in memory space instead of SD~~ (in testing on working tree)
 * ~~Versioning system & update check from web GUI (in progress)~~ (released 0.7.2 in early form)
