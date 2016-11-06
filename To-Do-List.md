@@ -1,3 +1,5 @@
+* Make the webpage prettier
+* Add a nice "Processing...." screen for executed WebGUI scripts, eg config saving, updating, starting AP
 * ~~Ability to use varying SSIDs (csv list of MAC,SSID) - requires generation of hostapd on run~~ (accidentally released 0.7.2 - still in testing)
 * ~~Placement of dynamic files (incl. logs and hostapd config) in memory space instead of SD~~ (in testing)
 * ~~Versioning system & update check from web GUI (in progress)~~ (released 0.7.2)
