@@ -1,3 +1,16 @@
+# Upcoming features currently being tested for next verion
+* Moved dynamic files (eg hostapd config, logs) to /run directory to reduce SD rewrites
+* Updated config to allow Relay points with different SSIDs
+* Altered MAC list to "SSID,MAC" pairing format
+
+# 06/11/2016 - v0.7.2
+* Added update script
+* Added version comparison check - update won't be offered unless git version is newer
+
+# 05/11/2016 - v0.7.1
+* Minor fixes
+* Implemented versioning
+
 # 02/11/2016
 * Updated firewall rules to reflect new StreetPass Relay server addresses after a drastic change
 * Created local git mirror on image for future updating without re-imaging
