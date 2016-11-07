@@ -15,4 +15,4 @@
 
 [[3DS subreddit|http://www.reddit.com/r/3DS/]]
 
-[[StreetPass Relay Info]]
+[[StreetPass Relay Info|http://en-americas-support.nintendo.com/app/answers/detail/a_id/709/~/streetpass-relay-overview]]
