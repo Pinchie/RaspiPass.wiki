@@ -11,7 +11,7 @@ At its core, RaspiPass is a glorified BASH script. The addition of a Web GUI has
 == File Information ==
 
 === Directories ===
-Raspipass stores its code files in three main locations:
+Raspipass stores its code files in three main locations, along with a local Git mirror:
 
 {|
 !Directory
