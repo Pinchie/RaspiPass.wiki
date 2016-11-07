@@ -101,3 +101,20 @@ All web GUI files are listed below, with the exception of the /var/www/html/tab-
 
 = General Security Information =
 
+RaspiPass has some of its files secured against user access, as well as having its main script root-executable, as the hostapd process requires root access for hardware control.
+
+The following security changes have been made from the default Raspbian configuration:
+* raspi user added, with passworded sudo access
+* apache www-data user added with NOPASSWD sudo privileges
+* iptables locked down to only permit the following:
+** Loopback
+** DHCP (to allow the 3DS to get an IP address)
+** SSH
+** HTTP in to RaspiPass device (for web GUI)
+** HTTP requests originating from RaspiPass (no forwarding)
+** DNS (to resolve StreetPass Relay servers)
+** NTP (for clock updating)
+** CIFS (For Windows name resolution)
+** GitHub access (for pushing/pulling)
+** StreetPass Relay server access
+** Already-established connections
