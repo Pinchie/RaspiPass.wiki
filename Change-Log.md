@@ -1,4 +1,4 @@
-# Upcoming features currently being tested for next verion
+# 14/11/2016 - v0.7.3 - slightly rushed release
 * Moved dynamic files (eg hostapd config, logs) to /run directory to reduce SD rewrites
 * Updated config to allow Relay points with different SSIDs
 * Altered MAC list to "SSID,MAC" pairing format
