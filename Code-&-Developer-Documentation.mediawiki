@@ -22,11 +22,16 @@ Raspipass stores its code files in three main locations, along with a local Git 
 |/raspi_secure||Script files that require root access/execution
 |-
 |/var/www/html||Web GUI files
-|-
-|/git||Local Git mirror w/scripts
 |}
 
 It also uses a local Git mirror located in /git with copies of the three directories above. This is to encourage development, as well as provide a simple means of updating. For the purposes of this document, all references will be to the non-Git directories above, unless otherwise specified.
+
+{|
+!Directory
+!Contents
+|-
+|/git||Local Git mirror w/scripts
+|}
 
 === Files in /raspipass ===
 These files do not require root access to edit, or contain any sensitive data or potential security breaches. (mac_restrict.txt should be moved to /raspi_secure once MAC restriction is actually functioning)
