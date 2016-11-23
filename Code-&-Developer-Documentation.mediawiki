@@ -94,9 +94,11 @@ All web GUI files are listed below, with the exception of the /var/www/html/tab-
 |-
 |scripts/copy_to_gitdir.sh||Script for copying from 'live' script directories back to the Git mirror and opening permissions
 |-
-|scripts/copy_to_sysdirs.sh||Script for copying from Git mirror to 'live' directories, setting required permissions
+|scripts/filepermissions||CSV list of files, owners and security - used by copy_to_gitdir.sh
 |-
 |scripts/set_defaults.sh||Script to run before distribution/Git push to clear logs and set RaspiPass to default config
+|-
+|scripts/set_interfaces||Script to apply RaspiPass bridge config to /etc/network/interfaces
 |}
 
 = General Security Information =
