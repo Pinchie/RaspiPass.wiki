@@ -94,7 +94,7 @@ Note that you may wish to obtain the IP address of the device using the '''ifcon
 
 ===Install Packages===
 Run the following command to install required packages, and their dependencies. A description of each package is below.
-<code>apt-get install bridge-utils macchanger ifupdown samba randomize-lines wireless-tools libssl-dev libnl1 libnl-dev usbutils gcc iw samba-common-bin at apache2 php5 git</code>
+<code>apt-get install bridge-utils macchanger hostapd ifupdown samba randomize-lines wireless-tools libssl-dev libnl1 libnl-dev usbutils gcc iw samba-common-bin at apache2 php5 git</code>
 
 {|
 !Package(s)
@@ -109,6 +109,8 @@ Run the following command to install required packages, and their dependencies. 
 |gcc|| GNU C compiler
 |-
 |git||Used to access the RaspiPass repository
+|-
+|hostapd||Tool for creating an access point
 |-
 |ifupdown||Used for bringing interfaces up/down
 |-
