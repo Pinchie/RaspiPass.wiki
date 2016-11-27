@@ -236,7 +236,7 @@ RaspiPass uses a bridge interface br0 to handle all eth0 and wlan0 traffic on a 
 Run <code>sudo nano /etc/rc.local</code> and add the lines
 
 <code>ifconfig wlan0 down</code>
-<code>echo "RaspiPass has not run since boot." > /run/log/hostapd</code>
+<code>echo "RaspiPass has not run since boot." > /var/log/hostapd</code>
 
 on its own line, just before the <code>exit 0</code> line. Press ctrl+o to save, and ctrl+x to exit.
 
