@@ -2,28 +2,27 @@
 
 {{toclimit|limit=2}}
 
-= Manual Installation Guide =
 This guide will provide an overview of how to manually install RaspiPass onto your own Raspbian image from base. Users with existing Raspbian installations may find it useful to read through and consider suitability of installing RaspiPass onto an existing OS.
 
-==Disclaimer and Suggestions For Use (please read this)==
+=Disclaimer and Suggestions For Use (please read this)==
 The entire HomePass system is unofficial and in no way endorsed by any branch of Nintendo anywhere in the world. This is not probably not Nintendo’s intention of how their StreetPass Relay system should work. Use this at your own risk. While I can’t see how Nintendo would be infringed upon by this system, I nonetheless recognise the right of Nintendo to request this guide be pulled at any time, and it is entirely reasonable that they might strengthen or even drop the StreetPass Relay system in the future, if problems arise. For that reason, please: 
 
 # Don’t over-use the HomePass service. I know you want 10 StreetPass hits (or even more, for some games), but putting a new AP up every few minute is just going to reduce the variety of other people’s StreetPass hits. It really sucks getting 10 hits, but only 4 people. The included script runs every 6 minutes with a 20% default probability, to provide access at a variety of times at an average of twice an hour, using a MAC address randomly-selected from a list. 
 # Don’t add the colour-reserved HomePass MAC address if your Mii isn’t that colour. You’re just polluting the colour pool. 
 # Accept that this guide is provided as-is, without warranty or guarantee etc etc. It’s not for profit, it’s just for people who can’t get streetpass hits. If I hadn’t been able to piece together instructions to create this helpful little automated RaspiPass unit, I’d still be stuck on 5-10 StreetPass hits per month from the same small group of 3-4 people.
 
-== Step 1 - Install Raspbian & Update ==
-===Download Image & Write to Card===
+= Step 1 - Install Raspbian & Update =
+==Download Image & Write to Card==
 Download the latest Raspbian image from [https://www.raspberrypi.org/downloads/raspbian/ here] (this guide will use Raspbian Lite to reduce image size and avoid GUI installation)
 
 Write the downloaded image to your Micro SD card using a tool like [https://sourceforge.net/projects/win32diskimager/ Win32 Disk Imager] (Windows) or [http://www.tweaking4all.com/software/macosx-software/macosx-apple-pi-baker/ ApplePi-Baker] (Mac)
 
-===Log In For the First time===
+==Log In For the First time==
 Safely eject your Micro-SD after imaging, and insert it into your powered-down Raspberry Pi 3. Connect an HDMI cable, an ethernet cable, and a keyboard, then power on the device.
 
 The device will likely reboot a couple of times before presenting you with a login prompt. Log in with the username ''pi'' and the password ''raspberry''
 
-=== Update packages ===
+== Update packages ==
 Run the following commands to ensure all operating system files are up to date:
 
 <code>sudo apt-get update</code>
@@ -43,42 +42,42 @@ After rebooting, run the following to complete the upgrade:
 
 Once everything's rebooted we'll do some further device configuration.
 
-==Step 2: Configure Raspbian==
+=Step 2: Configure Raspbian=
 Here we will configure Raspbian for your local settings, and start applying some RaspiPass-specific configuration
 
-===raspi-config===
+==raspi-config==
 Run the following command to enter the Raspbian configuration tool:
 
 <code>sudo raspi-config</code>
 
 Once open, we'll perform the following tasks:
-====Expand Filesystem====
+===Expand Filesystem===
 Select option '''1''' and follow the prompts to ensure the OS fully-expands the filesystem to occupy as much space as possible on the Micro-SD card. After this, exit raspi-config and reboot.
-====Change password for 'pi' user====
+===Change password for 'pi' user===
 When rebooted and back at the raspi-config main menu, select option '''2''' to change the password for the "pi" user. Set this to whatever you like - we'll be making a new user later on.
-====Set Internationalisation Options====
+===Set Internationalisation Options===
 Returning to the main menu, select option '''4''' to enter the Internationalisation Options submenu.
-=====Set Locale=====
+====Set Locale====
 Select option '''I1''' and follow the prompts to select the appropriate locale. Note that UTF-8 is the recommended format.
-=====Set Timezone=====
+====Set Timezone====
 Re-enter the Internationalisation submenu and choose option '''I2''' to select the timezone for your device.
-=====Set Keyboard Layout=====
+====Set Keyboard Layout====
 Go back to the Internationalisation submenu and select option '''I3''' to choose your keyboard layout.
-=====Set WiFi Country=====
+====Set WiFi Country====
 Again at the Internationalisation submenu, select option '''I4''' and pick your appropriate WiFi country.
-====Set Advanced Options====
+===Set Advanced Options===
 Here we will change the device hostname, and enable SSH access. Select option '''7''' to enter the Advanced Options submenu.
-=====Set hostname to raspipass=====
+====Set hostname to raspipass====
 Select option '''A2''' and change the hostname to "raspipass"
-=====Enable SSH=====
+====Enable SSH====
 Back at the Advanced Options menu, select option '''A4''' and elect to enable SSH server.
-====Reboot====
+===Reboot===
 Close the raspi-config menu and run the command
 
 <code>sudo reboot</code>
 
 to ensure all settings are committed and running before we proceed.
-====Update Firmware====
+===Update Firmware===
 
 Once rebooted, log back in and run the following commands to ensure the device firmware is up to date:
 
@@ -92,29 +91,39 @@ The updater may download and update some device firmware. '''Do not interrupt th
 
 Note that you may wish to obtain the IP address of the device using the '''ifconfig''' command, and connect to it with an SSH client from here to ease copy/pasting.
 
-===Configure Users===
+==Configure Users==
 From here we can run the following command to create our 'raspi' user.
 
 <code>sudo adduser raspi</code> ''Set the password as "pinchie"''; leave all other values as default
 
-Now run <code>visudo</code> and confirm the following exists in the file:
+Now run <code>sudo visudo</code> and confirm the following exists in the file:
 
 <code>%sudo   ALL=(ALL:ALL) ALL</code>
 
-This allows all members of the sudo group to use the sudo command. We're going to remove the default "pi" user from this group, and add our new "raspi" user while also adding the Apache "www-data" user.
+This allows all members of the sudo group to use the sudo command. We're going to remove the default "pi" user from this group and add our new "raspi" user, but before this we'll add the following line to the the bottom of the file to ensure www-data has unfettered access to sudo in order to access hostapd:
+
+<code>www-data ALL=(ALL) NOPASSWD: ALL</code>
+
+Now save and exit the file, and run the following commands to add www-data to the raspi and root groups:
+
+<code>sudo usermod -a -G sudo www-data</code>
+
+<code>sudo usermod -a -G raspi www-data</code>
+
+Now we'll adjust our members of the "sudo" group:
 
 <code>sudo gpasswd -d pi sudo</code>
 
 <code>sudo usermod -a -G sudo raspi</code>
 
-<code>sudo usermod -a -G sudo www-data</code>
-
 Since we've delegated root access to be taken away from the "pi" user on next login, we should log out and log in as our new "raspi" user.
 
 <code>logout</code>
 
-===Install Packages===
-Run the following command to install required packages, and their dependencies. A description of each package is below.
+==Install Packages==
+
+Now it's time to start installing new programs and services. Run the following command to install required packages, and their dependencies. A description of each package is below.
+
 <code>apt-get install bridge-utils macchanger hostapd ifupdown samba randomize-lines wireless-tools libssl-dev libnl1 libnl-dev usbutils gcc iw samba-common-bin at apache2 php5 git</code>
 
 {|
@@ -152,8 +161,7 @@ Run the following command to install required packages, and their dependencies. 
 |usbutils||USB device utilities/drivers
 |}
 
-You may be presented with initial configuration requests from certain packages. The options to select are listed below:
-
+You may be presented with initial configuration requests from macchanger. The options to select are listed below:
 
 {|
 !colspan="2"|macchanger
@@ -161,4 +169,96 @@ You may be presented with initial configuration requests from certain packages. 
 |Change MAC automatically||'''No'''
 |}
 
-=== Configure Packages===
+==Configure Samba==
+
+By default, Samba installs a default configuration allowing file and printer access. We're going to strip it back to the very barest essentials, removing remote file access while ensuring Samba helps the device remain visible to Windows clients.
+
+Run the command <code>sudo nano /etc/samba/smb.conf</code> and you'll be confronted with a very large configuration file. Press Alt+T to clear the entire configuration, and replace it with the following:
+
+<code>[global]</code><br />
+<code>	server string = %h - Raspipass machine</code><br />
+<code>	map to guest = Bad User</code><br />
+<code>	obey pam restrictions = Yes</code><br />
+<code>	pam password change = Yes</code><br />
+<code>	passwd program = /usr/bin/passwd %u</code><br />
+<code>	passwd chat = *Enter\snew\s*\spassword:* %n\n *Retype\snew\s*\spassword:* %n\n *password\supdated\ssuccessfully* .</code><br />
+<code>	unix password sync = Yes</code><br />
+<code>	syslog = 0</code><br />
+<code>	log file = /var/log/samba/log.%m</code><br />
+<code>	max log size = 1000</code><br />
+<code>	load printers = No</code><br />
+<code>	printcap name = /dev/null</code><br />
+<code>	disable spoolss = Yes</code><br />
+<code>	dns proxy = No</code><br />
+<code>	usershare allow guests = Yes</code><br />
+<code>	panic action = /usr/share/samba/panic-action %d</code><br />
+<code>	idmap config * : backend = tdb</code><br />
+<code>	printing = bsd</code><br />
+<code>	print command = lpr -r -P'%p' %s</code><br />
+<code>	lpq command = lpq -P'%p'</code><br />
+<code>	lprm command = lprm -P'%p' %j</code><br />
+
+Now restart samba with <code>sudo service smbd restart</code>
+
+= Step 3 - Download & Configure RaspiPass =
+
+== Create RaspiPass folders ==
+
+Now it's time to create some folders for RaspiPass and the local RaspiPass repository to reside in. Run the following commands:
+
+<code>sudo mkdir /raspipass /raspi_secure /git</code>
+
+<code>sudo chown raspi:raspi /raspipass /git</code>
+
+<code>sudo chmod 744 /raspipass </code>
+
+<code>sudo chmod 777 /git</code>
+
+<code>sudo chmod 700 /raspi_secure </code>
+
+== Download RaspiPass from GitHub ==
+
+Now we can run the following two commands to download the RaspiPass files into our /git directory:
+
+<code>cd /</code>
+
+<code>git clone https://github.com/Pinchie/RaspiPass /git</code>
+
+After a few moments, the /git directory will be populated with folders. It's worth noting that the file permissions will not be as required at this point, so the following command will be necessary:
+
+<code>sudo chmod -R 777 /git/html /git/raspipass /git/raspi_secure /git/scripts</code>
+
+While it seems like this will be dropping security, ''it is only for the git repository''. The script to actually copy the files will set security restrictions when it runs. Speaking of scripts, we should run
+
+<code>sudo chown root:root /git/scripts/*.sh</code>
+
+<code>sudo chmod 766 /git/scripts/*.sh</code>
+
+to ensure the installation scripts are only run as root from now on.
+
+== Configure RaspiPass-Specific Networking ==
+
+RaspiPass uses a bridge interface br0 to handle all eth0 and wlan0 traffic on a single device. We will need to set up this bridge, as well as making sure that the wireless interface isn't up all the time.
+
+Run <code>sudo nano /etc/rc.local</code> and add the line
+
+<code>ifconfig wlan0 down</code>
+
+on its own line, just before the <code>exit 0</code> line. Press ctrl+o to save, and ctrl+x to exit.
+
+Now run <code>sudo /git/scripts/set_interfaces.sh</code> to overwrite the network configuration. This configuration will be applied on next boot, which will we'll be doing soon.
+
+== Install RaspiPass ==
+
+Execute the following commands to complete installation:
+
+<code>sudo /git/scripts/copy_to_sysdirs.sh</code>
+(Answer "Y" to proceed)
+
+<code>sudo /git/scripts/set_defaults.sh</code>
+
+<code>sudo reboot</code>
+
+== Configure RaspiPass ==
+
+After rebooting, access [http://raspipass] from a web browser and set your desired configuration. Clicking "Save and Exit" will set up the crontab as required.
