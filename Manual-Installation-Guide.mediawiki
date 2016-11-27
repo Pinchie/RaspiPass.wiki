@@ -11,9 +11,9 @@ Download the latest Raspbian image from [https://www.raspberrypi.org/downloads/r
 Write the downloaded image to your Micro SD card using a tool like [https://sourceforge.net/projects/win32diskimager/ Win32 Disk Imager] (Windows) or [http://www.tweaking4all.com/software/macosx-software/macosx-apple-pi-baker/ ApplePi-Baker] (Mac)
 
 ===Log In For the First time===
-Safely eject your Micro-SD after imaging, and insert it into your power-down Raspberry Pi 3. Connect an HDMI cable, an ethernet cable, and a keyboard, then power on the device.
+Safely eject your Micro-SD after imaging, and insert it into your powered-down Raspberry Pi 3. Connect an HDMI cable, an ethernet cable, and a keyboard, then power on the device.
 
-The device will likely reboot a couple of times before presenting you with a log in prompt. Log in with the username ''pi'' and the password ''raspberry''
+The device will likely reboot a couple of times before presenting you with a login prompt. Log in with the username ''pi'' and the password ''raspberry''
 
 === Update packages ===
 Run the following commands to ensure all operating system files are up to date:
@@ -43,11 +43,31 @@ Run the following command to enter the Raspbian configuration tool:
 
 <code>sudo raspi-config</code>
 
-Once open, we'll perform the following tasks
+Once open, we'll perform the following tasks:
+====Expand Filesystem====
+Select option '''1''' and follow the prompts to ensure the OS fully-expands the filesystem to occupy as much space as possible on the Micro-SD card. After this, exit raspi-config and reboot.
 ====Change password for 'pi' user====
-====Set hostname to raspipass====
-====Set locale====
-====Set keyboard options====
-====Set timezone====
-====Set wifi locale====
+When rebooted and back at the raspi-config main menu, select option '''2''' to change the password for the "pi" user. Set this to whatever you like - we'll be making a new user later on.
+====Set Internationalisation Options====
+Returning to the main menu, select option '''4''' to enter the Internationalisation Options submenu.
+=====Set Locale=====
+Select option '''I1''' and follow the prompts to select the appropriate locale. Note that UTF-8 is the recommended format.
+=====Set Timezone=====
+Re-enter the Internationalisation submenu and choose option '''I2''' to select the timezone for your device.
+=====Set Keyboard Layout=====
+Go back to the Internationalisation submenu and select option '''I3''' to choose your keyboard layout.
+=====Set WiFi Country=====
+Again at the Internationalisation submenu, select option '''I4''' and pick your appropriate WiFi country.
+====Set Advanced Options====
+Here we will change the device hostname, and enable SSH access. Select option '''7''' to enter the Advanced Options submenu.
+=====Set hostname to raspipass=====
+Select option '''A2''' and change the hostname to "raspipass"
+=====Enable SSH=====
+Back at the Advanced Options menu, select option '''A4''' and elect to enable SSH server.
 ====Reboot====
+Close the raspi-config menu and run the command
+
+<code>sudo reboot</code>
+
+to ensure all settings are committed and running before we proceed.
+Note that you may wish to obtain the IP address of the device using the '''ifconfig''' command, and connect to it with an SSH client from here.
