@@ -1,0 +1,53 @@
+'''WORK IN PROGRESS'''
+
+= Manual Installation Guide =
+This guide will provide an overview of how to manually install RaspiPass onto your own Raspbian image from base. Users with existing Raspbian installations may find it useful to read through and consider suitability of installing RaspiPass onto an existing OS.
+
+== Step 1 - Install Raspbian & Update ==
+===Download image ===
+Download the latest Raspbian image from [https://www.raspberrypi.org/downloads/raspbian/ here] (this guide will use Raspbian Lite to reduce image size and avoid GUI installation)
+
+===Write Image to Card ===
+Write the downloaded image to your Micro SD card using a tool like [https://sourceforge.net/projects/win32diskimager/ Win32 Disk Imager] (Windows) or [http://www.tweaking4all.com/software/macosx-software/macosx-apple-pi-baker/ ApplePi-Baker] (Mac)
+
+===Log In For the First time===
+Safely eject your Micro-SD after imaging, and insert it into your power-down Raspberry Pi 3. Connect an HDMI cable, an ethernet cable, and a keyboard, then power on the device.
+
+The device will likely reboot a couple of times before presenting you with a log in prompt. Log in with the username ''pi'' and the password ''raspberry''
+
+=== Update packages ===
+Run the following commands to ensure all operating system files are up to date:
+
+<code>sudo apt-get update</code>
+
+<code>sudo apt-get dist-upgrade</code>
+
+<code>sudo reboot</code>
+
+
+After rebooting, run the following to complete the upgrade:
+
+<code>sudo apt-get update</code>
+
+<code>sudo apt-get upgrade</code>
+
+<code>sudo reboot</code>
+
+Once everything's rebooted we'll do some further device configuration.
+
+==Step 2: Configure Raspbian==
+Here we will configure Raspbian for your local settings, and start applying some RaspiPass-specific configuration
+
+===raspi-config===
+Run the following command to enter the Raspbian configuration tool:
+
+<code>sudo raspi-config</code>
+
+Once open, we'll perform the following tasks
+====Change password for 'pi' user====
+====Set hostname to raspipass====
+====Set locale====
+====Set keyboard options====
+====Set timezone====
+====Set wifi locale====
+====Reboot====
