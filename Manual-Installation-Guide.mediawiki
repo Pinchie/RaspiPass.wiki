@@ -38,8 +38,16 @@ Once everything's rebooted we'll do some further device configuration.
 =Step 2: Configure Raspbian=
 Here we will configure Raspbian for your local settings, and start applying some RaspiPass-specific configuration
 
+==Assign RAMDisk for Log Files==
+We will add two lines to /etc/fstab in order to prolong the life of the SD card by writing Apache and RaspiPass logs to memory instead of disk.
+
+Run <code>sudo nano /etc/fstab</code> and insert the following two lines at the bottom:
+
+<code>tmpfs    /var/apache2    tmpfs    defaults,noatime,nosuid,mode=0755,size=100m    0 0</code>
+<code>tmpfs    /var/log/raspipass    tmpfs    defaults,noatime,nosuid,mode=0777,size=10m    0 0</code>
+
 ==raspi-config==
-Run the following command to enter the Raspbian configuration tool:
+With that done (and the fstab changes ready to run when we reboot next) we can run the following command to enter the Raspbian configuration tool:
 
 <code>sudo raspi-config</code>
 
@@ -236,7 +244,7 @@ RaspiPass uses a bridge interface br0 to handle all eth0 and wlan0 traffic on a 
 Run <code>sudo nano /etc/rc.local</code> and add the lines
 
 <code>ifconfig wlan0 down</code>
-<code>echo "RaspiPass has not run since boot." > /var/log/hostapd</code>
+<code>echo "RaspiPass has not run since boot." > /var/log/raspipass/hostapd</code>
 
 on its own line, just before the <code>exit 0</code> line. Press ctrl+o to save, and ctrl+x to exit.
 
