@@ -1,13 +1,21 @@
 '''WORK IN PROGRESS'''
 
+{{toclimit|limit=2}}
+
 = Manual Installation Guide =
 This guide will provide an overview of how to manually install RaspiPass onto your own Raspbian image from base. Users with existing Raspbian installations may find it useful to read through and consider suitability of installing RaspiPass onto an existing OS.
 
+==Disclaimer and Suggestions For Use (please read this)==
+The entire HomePass system is unofficial and in no way endorsed by any branch of Nintendo anywhere in the world. This is not probably not Nintendo’s intention of how their StreetPass Relay system should work. Use this at your own risk. While I can’t see how Nintendo would be infringed upon by this system, I nonetheless recognise the right of Nintendo to request this guide be pulled at any time, and it is entirely reasonable that they might strengthen or even drop the StreetPass Relay system in the future, if problems arise. For that reason, please: 
+
+# Don’t over-use the HomePass service. I know you want 10 StreetPass hits (or even more, for some games), but putting a new AP up every few minute is just going to reduce the variety of other people’s StreetPass hits. It really sucks getting 10 hits, but only 4 people. The included script runs every 6 minutes with a 20% default probability, to provide access at a variety of times at an average of twice an hour, using a MAC address randomly-selected from a list. 
+# Don’t add the colour-reserved HomePass MAC address if your Mii isn’t that colour. You’re just polluting the colour pool. 
+# Accept that this guide is provided as-is, without warranty or guarantee etc etc. It’s not for profit, it’s just for people who can’t get streetpass hits. If I hadn’t been able to piece together instructions to create this helpful little automated RaspiPass unit, I’d still be stuck on 5-10 StreetPass hits per month from the same small group of 3-4 people.
+
 == Step 1 - Install Raspbian & Update ==
-===Download image ===
+===Download Image & Write to Card===
 Download the latest Raspbian image from [https://www.raspberrypi.org/downloads/raspbian/ here] (this guide will use Raspbian Lite to reduce image size and avoid GUI installation)
 
-===Write Image to Card ===
 Write the downloaded image to your Micro SD card using a tool like [https://sourceforge.net/projects/win32diskimager/ Win32 Disk Imager] (Windows) or [http://www.tweaking4all.com/software/macosx-software/macosx-apple-pi-baker/ ApplePi-Baker] (Mac)
 
 ===Log In For the First time===
@@ -70,4 +78,67 @@ Close the raspi-config menu and run the command
 <code>sudo reboot</code>
 
 to ensure all settings are committed and running before we proceed.
-Note that you may wish to obtain the IP address of the device using the '''ifconfig''' command, and connect to it with an SSH client from here.
+====Update Firmware====
+
+Once rebooted, log back in and run the following commands to ensure the device firmware is up to date:
+
+<code>sudo apt-get install rpi-update</code>
+
+<code>sudo rpi-update</code>
+
+The updater may download and update some device firmware. '''Do not interrupt this process!'''' Once complete, reboot the device again with
+
+<code>sudo reboot</code>
+
+Note that you may wish to obtain the IP address of the device using the '''ifconfig''' command, and connect to it with an SSH client from here to ease copy/pasting.
+
+===Install Packages===
+Run the following command to install required packages, and their dependencies. A description of each package is below.
+<code>apt-get install bridge-utils macchanger ifupdown samba randomize-lines wireless-tools libssl-dev libnl1 libnl-dev usbutils gcc iw samba-common-bin at apache2 php5 git</code>
+
+{|
+!Package(s)
+!Description
+|-
+|apache2, php5||Used to host the web configuration
+|-
+|at||Scheduling tool used to bring down wifi network 5 minutes after raising
+|-
+|bridge-utils||Tools for bridging wlan0 and eth0 into a single br0 interface
+|-
+|gcc|| GNU C compiler
+|-
+|git||Used to access the RaspiPass repository
+|-
+|ifupdown||Used for bringing interfaces up/down
+|-
+|iw,wireless-tools||For additional monitoring/control of WiFi adapter
+|-
+|libssl-dev||Used for SSL
+|-
+|lib-nl,libnl-dev||Network protocol suite
+|-
+|macchanger||Tool for changing the MAC address of wlan0
+|-
+|randomize-lines||Tool for selecting a random line from a file (for picking SSID/MAC pair)
+|-
+|samba||Used to ensure the device hostname is visible to Windows systems
+|-
+|samba-common, samba-common-bin||Additional tools for Samba
+|-
+|usbutils||USB device utilities/drivers
+|}
+
+You may be presented with initial configuration requests from certain packages. The options to select are listed below:
+
+
+{|
+!colspan="2"|macchanger
+|-
+|Change MAC automatically||'''No'''
+|}
+
+=== Configure Packages===
+
+===Configure 'raspi' User===
+From here we can run the following commands to create our 'raspi' user and grant it access to the sudo command
