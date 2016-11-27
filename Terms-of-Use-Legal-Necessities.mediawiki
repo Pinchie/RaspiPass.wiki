@@ -1,0 +1,23 @@
+RaspiPass is provided free of use, under the following conditions:
+
+=Ownership, Editing, Modification, Redistribution=
+
+This software is entirely free to use, distribute and modify in any way. If you ''do'' modify and redistribute the software, you may not do so under the name "RaspiPass" without some sort of clear modification in title in all code and distribution elements. For example, "Bob's Better RaspiPass" would be fine, but distributing as "RaspiPass 2" could be confusing and seen to violate the above. Please ask the author if you are unsure.
+
+Please credit, link back and reference to the original RaspiPass project within your own project and documentation if:
+
+# You elect to redistribute a modified version under the terms above, or a project founded on the RaspiPass codebase, and
+# The RaspiPass project is still linkable and in existence (ie the GitHub page still exists)
+
+=Liability=
+
+The author assumes no responsibility for any physical or data damage, theft, fire, alien abduction, rapture, dimensional rifts or any unforseen negative repercussions of using RaspiPass. This software is provided '''as-is''' with no guarantee of function or safety.
+
+While the author may attempt to answer questions and assist users with the installation and function of this software, no such support is guaranteed.
+
+=General Politeness Regarding Use of Nintendo's Network & HomePasss=
+The entire HomePass system is unofficial and in no way endorsed by any branch of Nintendo anywhere in the world. This is not probably not Nintendo’s intention of how their StreetPass Relay system should work. Use this at your own risk. While I can’t see how Nintendo would be infringed upon by this system, I nonetheless recognise the right of Nintendo to request this guide be pulled at any time, and it is entirely reasonable that they might strengthen or even drop the StreetPass Relay system in the future, if problems arise. For that reason, please: 
+
+# Don’t over-use the HomePass service. I know you want 10 StreetPass hits (or even more, for some games), but putting a new AP up every few minute is just going to reduce the variety of other people’s StreetPass hits. It really sucks getting 10 hits, but only 4 people. The included script runs every 6 minutes with a 20% default probability, to provide access at a variety of times at an average of twice an hour, using a MAC address randomly-selected from a list. 
+# Don’t add the colour-reserved HomePass MAC address if your Mii isn’t that colour. You’re just polluting the colour pool. 
+# Accept that this guide is provided as-is, without warranty or guarantee etc etc. It’s not for profit, it’s just for people who can’t get streetpass hits. If I hadn’t been able to piece together instructions to create this helpful little automated RaspiPass unit, I’d still be stuck on 5-10 StreetPass hits per month from the same small group of 3-4 people.
