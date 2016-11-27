@@ -1,7 +1,7 @@
 #### Wiki Links
 [[Main Page|Home]]
 
-[[Installation Guide|Home#Installation]]
+[[Image Installation Guide|Home#Installation]]
 
 [[RaspiPass FAQ|Frequently-Asked-Questions]]
 
