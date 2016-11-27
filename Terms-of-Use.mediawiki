@@ -2,7 +2,9 @@ RaspiPass is provided free of use, under the following conditions:
 
 =Ownership, Editing, Modification, Redistribution=
 
-This software is entirely free to use, distribute and modify in any way. If you ''do'' modify and redistribute the software, you may not do so under the name "RaspiPass" without some sort of clear modification in title in all code and distribution elements. For example, "Bob's Better RaspiPass" would be fine, but distributing as "RaspiPass 2" could be confusing and seen to violate the above. Please ask the author if you are unsure.
+RaspiPass' code is entirely free to use, distribute and modify in any way. Individual pieces of software included within the Raspbian image - as well as Raspbian itself - is provided under their own individual terms of use, which are retained under this redistribution.
+
+If you ''do'' modify and redistribute the software, you may not do so under the name "RaspiPass" without some sort of clear modification in title in all code and distribution elements. For example, "Bob's Better RaspiPass" would be fine, but distributing as "RaspiPass 2" could be confusing and seen to violate the above. Please ask the author if you are unsure.
 
 Please credit, link back and reference to the original RaspiPass project within your own project and documentation if:
 
