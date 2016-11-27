@@ -92,6 +92,27 @@ The updater may download and update some device firmware. '''Do not interrupt th
 
 Note that you may wish to obtain the IP address of the device using the '''ifconfig''' command, and connect to it with an SSH client from here to ease copy/pasting.
 
+===Configure Users===
+From here we can run the following command to create our 'raspi' user.
+
+<code>sudo adduser raspi</code> ''Set the password as "pinchie"''; leave all other values as default
+
+Now run <code>visudo</code> and confirm the following exists in the file:
+
+<code>%sudo   ALL=(ALL:ALL) ALL</code>
+
+This allows all members of the sudo group to use the sudo command. We're going to remove the default "pi" user from this group, and add our new "raspi" user while also adding the Apache "www-data" user.
+
+<code>sudo gpasswd -d pi sudo</code>
+
+<code>sudo usermod -a -G sudo raspi</code>
+
+<code>sudo usermod -a -G sudo www-data</code>
+
+Since we've delegated root access to be taken away from the "pi" user on next login, we should log out and log in as our new "raspi" user.
+
+<code>logout</code>
+
 ===Install Packages===
 Run the following command to install required packages, and their dependencies. A description of each package is below.
 <code>apt-get install bridge-utils macchanger hostapd ifupdown samba randomize-lines wireless-tools libssl-dev libnl1 libnl-dev usbutils gcc iw samba-common-bin at apache2 php5 git</code>
@@ -141,6 +162,3 @@ You may be presented with initial configuration requests from certain packages. 
 |}
 
 === Configure Packages===
-
-===Configure 'raspi' User===
-From here we can run the following commands to create our 'raspi' user and grant it access to the sudo command
