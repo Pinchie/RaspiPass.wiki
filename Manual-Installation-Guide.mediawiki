@@ -93,35 +93,6 @@ The updater may download and update some device firmware. '''Do not interrupt th
 
 Note that you may wish to obtain the IP address of the device using the '''ifconfig''' command, and connect to it with an SSH client from here to ease copy/pasting.
 
-==Configure Users==
-From here we can run the following command to create our 'raspi' user.
-
-<code>sudo adduser raspi</code> ''Set the password as "pinchie"''; leave all other values as default
-
-Now run <code>sudo visudo</code> and confirm the following exists in the file:
-
-<code>%sudo   ALL=(ALL:ALL) ALL</code>
-
-This allows all members of the sudo group to use the sudo command. We're going to remove the default "pi" user from this group and add our new "raspi" user, but before this we'll add the following line to the the bottom of the file to ensure www-data has unfettered access to sudo in order to access hostapd:
-
-<code>www-data ALL=(ALL) NOPASSWD: ALL</code>
-
-Now save and exit the file, and run the following commands to add www-data to the raspi and root groups:
-
-<code>sudo usermod -a -G sudo www-data</code>
-
-<code>sudo usermod -a -G raspi www-data</code>
-
-Now we'll adjust our members of the "sudo" group:
-
-<code>sudo gpasswd -d pi sudo</code>
-
-<code>sudo usermod -a -G sudo raspi</code>
-
-Since we've delegated root access to be taken away from the "pi" user on next login, we should log out and log in as our new "raspi" user.
-
-<code>logout</code>
-
 ==Install Packages==
 
 Now it's time to start installing new programs and services. Run the following command to install required packages, and their dependencies. A description of each package is below.
@@ -178,7 +149,7 @@ By default, Samba installs a default configuration allowing file and printer acc
 Run the command <code>sudo nano /etc/samba/smb.conf</code> and you'll be confronted with a very large configuration file. Press Alt+T to clear the entire configuration, and replace it with the following:
 
 <code>[global]</code><br />
-<code>	server string = %h - Raspipass machine</code><br />
+<code>	server string = %h - RaspiPass machine</code><br />
 <code>	map to guest = Bad User</code><br />
 <code>	obey pam restrictions = Yes</code><br />
 <code>	pam password change = Yes</code><br />
@@ -201,6 +172,35 @@ Run the command <code>sudo nano /etc/samba/smb.conf</code> and you'll be confron
 <code>	lprm command = lprm -P'%p' %j</code><br />
 
 Now restart samba with <code>sudo service smbd restart</code>
+
+==Configure Users==
+From here we can run the following command to create our 'raspi' user.
+
+<code>sudo adduser raspi</code> ''Set the password as "pinchie"''; leave all other values as default
+
+Now run <code>sudo visudo</code> and confirm the following exists in the file:
+
+<code>%sudo   ALL=(ALL:ALL) ALL</code>
+
+This allows all members of the sudo group to use the sudo command. We're going to remove the default "pi" user from this group and add our new "raspi" user, but before this we'll add the following line to the the bottom of the file to ensure www-data has unfettered access to sudo in order to access hostapd:
+
+<code>www-data ALL=(ALL) NOPASSWD: ALL</code>
+
+Now save and exit the file, and run the following commands to add www-data to the raspi and root groups:
+
+<code>sudo usermod -a -G sudo www-data</code>
+
+<code>sudo usermod -a -G raspi www-data</code>
+
+Now we'll adjust our members of the "sudo" group:
+
+<code>sudo gpasswd -d pi sudo</code>
+
+<code>sudo usermod -a -G sudo raspi</code>
+
+Since we've delegated root access to be taken away from the "pi" user on next login, we should log out and log in as our new "raspi" user.
+
+<code>logout</code>
 
 = Step 3 - Download & Configure RaspiPass =
 
