@@ -45,7 +45,7 @@ Run <code>sudo nano /etc/fstab</code> and insert the following two lines at the 
 
 <code>tmpfs    /var/log/apache2    tmpfs    defaults,noatime,nosuid,mode=0777,size=100m    0 0</code>
 
-<code>tmpfs    /var/log/raspipass    tmpfs    defaults,noatime,nosuid,mode=0777,size=10m    0 0</code>
+<code>tmpfs    /var/raspipass    tmpfs    defaults,noatime,nosuid,mode=0777,size=10m    0 0</code>
 
 ==raspi-config==
 With that done (and the fstab changes ready to run when we reboot next) we can run the following command to enter the Raspbian configuration tool:
@@ -242,10 +242,9 @@ to ensure the installation scripts are only run as root from now on.
 
 RaspiPass uses a bridge interface br0 to handle all eth0 and wlan0 traffic on a single device. We will need to set up this bridge, as well as making sure that the wireless interface isn't up all the time.
 
-Run <code>sudo nano /etc/rc.local</code> and add the lines
+Run <code>sudo nano /etc/rc.local</code> and add the line
 
 <code>ifconfig wlan0 down</code>
-<code>echo "RaspiPass has not run since boot." > /var/log/raspipass/hostapd</code>
 
 on its own line, just before the <code>exit 0</code> line. Press ctrl+o to save, and ctrl+x to exit.
 
