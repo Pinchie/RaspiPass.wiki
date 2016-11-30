@@ -43,7 +43,7 @@ We will add two lines to /etc/fstab in order to prolong the life of the SD card 
 
 Run <code>sudo nano /etc/fstab</code> and insert the following two lines at the bottom:
 
-<code>tmpfs    /var/log/apache2    tmpfs    defaults,noatime,nosuid,mode=0777,size=100m    0 0</code>
+<code>tmpfs    /var/log/apache2    tmpfs    defaults,noatime,nosuid,mode=0777,size=20m    0 0</code>
 
 <code>tmpfs    /var/raspipass    tmpfs    defaults,noatime,nosuid,mode=0777,size=10m    0 0</code>
 
