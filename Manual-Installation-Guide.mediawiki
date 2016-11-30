@@ -188,7 +188,7 @@ This allows all members of the sudo group to use the sudo command. We're going t
 
 Now save and exit the file, and run the following commands to add www-data to the raspi and root groups:
 
-<code>sudo usermod -a -G sudo www-data</code>
+<code>sudo usermod -a -G root www-data</code>
 
 <code>sudo usermod -a -G raspi www-data</code>
 
