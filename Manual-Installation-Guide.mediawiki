@@ -78,7 +78,7 @@ Once rebooted, log back in and run the following commands to ensure the device f
 
 <code>sudo rpi-update</code>
 
-The updater may download and update some device firmware. '''Do not interrupt this process!'''' Once complete, reboot the device again with
+The updater may download and update some device firmware. '''Do not interrupt this process!''' Once complete, reboot the device again with
 
 <code>sudo reboot</code>
 
@@ -99,7 +99,7 @@ Save the file and reboot.
 
 Now it's time to start installing new programs and services. Run the following command to install required packages, and their dependencies. A description of each package is below.
 
-<code>apt-get install bridge-utils macchanger hostapd ifupdown samba randomize-lines wireless-tools libssl-dev libnl1 libnl-dev usbutils gcc iw samba-common-bin at apache2 php5 git</code>
+<code>sudo apt-get install bridge-utils macchanger hostapd ifupdown samba randomize-lines wireless-tools libssl-dev libnl1 libnl-dev usbutils gcc iw samba-common-bin at apache2 php5 git</code>
 
 {|
 !Package(s)
