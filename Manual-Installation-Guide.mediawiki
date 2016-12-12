@@ -38,15 +38,6 @@ Once everything's rebooted we'll do some further device configuration.
 =Step 2: Configure Raspbian=
 Here we will configure Raspbian for your local settings, and start applying some RaspiPass-specific configuration
 
-==Assign RAMDisk for Log Files==
-We will add two lines to /etc/fstab in order to prolong the life of the SD card by writing Apache and RaspiPass logs to memory instead of disk.
-
-Run <code>sudo nano /etc/fstab</code> and insert the following two lines at the bottom:
-
-<code>tmpfs    /var/log/apache2    tmpfs    defaults,noatime,nosuid,mode=0777,size=20m    0 0</code>
-
-<code>tmpfs    /var/raspipass    tmpfs    defaults,noatime,nosuid,mode=0777,size=10m    0 0</code>
-
 ==raspi-config==
 With that done (and the fstab changes ready to run when we reboot next) we can run the following command to enter the Raspbian configuration tool:
 
@@ -92,6 +83,17 @@ The updater may download and update some device firmware. '''Do not interrupt th
 <code>sudo reboot</code>
 
 Note that you may wish to obtain the IP address of the device using the '''ifconfig''' command, and connect to it with an SSH client from here to ease copy/pasting.
+
+==Assign RAMDisk for Log Files==
+We will add two lines to /etc/fstab in order to prolong the life of the SD card by writing Apache and RaspiPass logs to memory instead of disk.
+
+Run <code>sudo nano /etc/fstab</code> and insert the following two lines at the bottom:
+
+<code>tmpfs    /var/log/apache2    tmpfs    defaults,noatime,nosuid,mode=0777,size=20m    0 0</code>
+
+<code>tmpfs    /var/raspipass    tmpfs    defaults,noatime,nosuid,mode=0777,size=10m    0 0</code>
+
+Save the file and reboot.
 
 ==Install Packages==
 
