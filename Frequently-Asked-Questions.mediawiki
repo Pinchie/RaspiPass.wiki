@@ -15,7 +15,9 @@ Hopefully, bloody secure.
 The iptables configuration is set to allow only traffic necessary for your 3DS to jump onto the network, get an address, and talk ''specifically'' to the Nintendo StreetPass Relay servers. I do invite you to jump onto the network with another device and do some penetration testing - I'm always anxious to try and close any loopholes I may have left open. So far in my testing I haven't found any major security issues.
 
 = Why can't I get your image onto a 2Gb card? =
-While I've been through a couple of "2Gb" cards trying to find the smallest, I can't find any smaller than the Transcend one I have now. What I've learned is that cards of the same labelled size are not actually the same, and can vary from brand to brand. I aim to keep the image as small as possible, but if you find a "2Gb" card that's smaller than the image requires, you may have to use a 4Gb. Alternatively, I'm very willing to trade our 2Gb cards - my larger one for your smaller one - in order to make a more compatible image. :)
+While I've been through a couple of "2Gb" cards trying to find the smallest. After a few attempts and suggestions I'm currently using a Kingston 2Gb with a total size of 1,954,545,664 bytes. 
+
+What I've learned is that cards of the same labelled size are not actually the same, and can vary from brand to brand. I aim to keep the image as small as possible, but if you find a "2Gb" card that's smaller than the image requires, you may have to use a 4Gb. Alternatively, I'm very willing to trade our 2Gb cards - my larger one for your smaller one - in order to make a more compatible image.
 
 = Can I install manually, or do I have to use the disk image? =
 Well there's nothing stopping you installing manually. There is a deprecated guide [https://www.dropbox.com/sh/74oi73urfizi27o/AAB2QMEm591y8s12ZeIr38yga/Manual%20installation%20guide%20%28deprecated%29?dl=0 here], '''but be sure to download the most recent firewall configuration''' from the GitHub repo, or you won't get any StreetPass hits.
