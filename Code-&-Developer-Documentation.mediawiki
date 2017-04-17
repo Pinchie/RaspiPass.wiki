@@ -74,7 +74,7 @@ These files are locked down either to maintain device/network security, or becau
 All relevant web GUI files and folders are listed below.
 
 {|
-!File
+!File/Folder
 !Resides in
 !Description
 |-
@@ -142,7 +142,7 @@ All relevant web GUI files and folders are listed below.
 |-
 |setup.php||html/||Contains Smarty configuration
 |-
-|shutdown.php||Shutdown script
+|shutdown.php||html/||System shutdown script
 |-
 |smarty/||html/||Directory containing Smarty
 |-
