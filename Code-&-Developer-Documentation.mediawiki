@@ -132,11 +132,11 @@ All relevant web GUI files and folders are listed below.
 |-
 |reboot.php||html/||Reboot script
 |-
-|save_config.php||html/||Script called to save config in web GUIsave_config.php
+|save_config.php||html/||Script called to save config in web GUI
 |-
 |save_maclist.php||html/||Script for saving MAC address/SSD list
 |-
-|scripts/||html/||Directory containing scripts executed by the Web GUI
+|scripts/||html/||Directory containing scripts & data sourced by the Web GUI
 |-
 |set_locale.php||html/||Script for setting system locale
 |-
@@ -158,7 +158,7 @@ All relevant web GUI files and folders are listed below.
 |-
 |update.php||html/||Update script
 |-
-|wificountries.php||html/scripts/||Source of array of wifi channels/countries
+|wificountries.php||html/scripts/||Source of array of WiFi channels/countries
 |}
 
 === Files in /git ===
