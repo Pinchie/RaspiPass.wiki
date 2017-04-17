@@ -75,85 +75,90 @@ All relevant web GUI files and folders are listed below.
 
 {|
 !File
+!Resides in
 !Description
 |-
-|admintasks.php||Administrative tasks tab PHP code
+|admintasks.php||html/||Administrative tasks tab PHP code
 |-
-|templates/admintasks.tpl||Administrative tasks tab Smarty/HTML code
+|admintasks.tpl||html/templates/||Administrative tasks tab Smarty/HTML code
 |-
-|buttons/||Folder containing button images
+|buttons/||html/||Folder containing button images
 |-
-|cache/||Smarty system folder
+|cache/||html/||Smarty system folder
 |-
-|config/||Smarty system folder
+|config/||html/||Smarty system folder
 |-
-|config.php||Configuration tab PHP code
+|config.php||html/||Configuration tab PHP code
 |-
-|templates/config.tpl||Configuration tab Smarty/HTML code
+|config.tpl||html/templates/||Configuration tab Smarty/HTML code
 |-
-|error.php||Error page PHP code
+|error.php||html/||Error page PHP code
 |-
-|scripts/errordirect.php||Externally-sourced rendering error handling for Smarty
+|errordirect.php||html/scripts/||Externally-sourced rendering error handling for Smarty
 |-
-|templates/error.tpl||Error page Smarty/HTML code
+|error.tpl||html/templates/||Error page Smarty/HTML code
 |-
-|templates/footer_common.tpl||Footer Smarty/HTML code for external sourcing
+|footer_common.tpl||html/templates/||Footer Smarty/HTML code for external sourcing
 |-
-|templates/header_common.tpl||Header Smarty/HTML code for external sourcing
+|header_common.tpl||html/templates/||Header Smarty/HTML code for external sourcing
 |-
-|head_menu.php||Head menu frame PHP code
+|head_menu.php||html/||Head menu frame PHP code
 |-
-|templates/head_menu.tpl||Head menu frame Smarty/HTML code
+|head_menu.tpl||html/templates/||Head menu frame Smarty/HTML code
 |-
-|home.php||Front page PHP code
+|home.php||html/||Front page PHP code
 |-
-|templates/home.tpl||Front page Smarty/HTML code
+|home.tpl||html/templates/||Front page Smarty/HTML code
 |-
-|.htaccess||Used to set options for site viewing (mainly no caching)
+|.htaccess||html/||Used to set options for site viewing (mainly no caching)
 |-
-|index.php||Main page PHP code
+|index.php||html/||Main page PHP code
 |-
-|templates/index.tpl||Main page Smarty/HTML code
+|index.tpl||html/templates/||Main page Smarty/HTML code
 |-
-|scripts/locales.php||Script to fetch available system locales and identify current locale
+|locales.php||html/scripts/||Script to fetch available system locales and identify current locale
 |-
-|logo.png||Raspipass logo
+|logo.png||html/||Raspipass logo
 |-
-|logviewer.php||Log viewer tab PHP code
+|logviewer.php||html/||Log viewer tab PHP code
 |-
-|templates/logviewer.tpl||Log viewer tab Smarty/HTML code
+|logviewer.tpl||html/templates/||Log viewer tab Smarty/HTML code
 |-
-|maclist.php||MAC address list tab PHP code
+|maclist.php||html/||MAC address list tab PHP code
 |-
-|templates/maclist.tpl||MAC address list tab Smarty/HTML code
+|maclist.tpl||html/templates/||MAC address list tab Smarty/HTML code
 |-
-|raspipass.css||RaspiPass style sheet
+|raspipass.css||html/||RaspiPass style sheet
 |-
-|reboot.php||Reboot script
+|reboot.php||html/||Reboot script
 |-
-|save_config.php||Script called to save config in web GUIsave_config.php
+|save_config.php||html/||Script called to save config in web GUIsave_config.php
 |-
-|save_maclist.php||Script for saving MAC address/SSD list
+|save_maclist.php||html/||Script for saving MAC address/SSD list
 |-
-|set_locale.php||PHP script for setting system locale
+|scripts/||html/||Directory containing scripts executed by the Web GUI
 |-
-|setup.php||Contains Smarty configuration
+|set_locale.php||html/||Script for setting system locale
+|-
+|setup.php||html/||Contains Smarty configuration
 |-
 |shutdown.php||Shutdown script
 |-
-|smarty/||Directory containing Smarty
+|smarty/||html/||Directory containing Smarty
 |-
-|start_ap.php||Script for manually raising StreetPass Relay AP
+|start_ap.php||html/||Script for manually raising StreetPass Relay AP
 |-
-|stub.php||Stub page PHP code
+|stub.php||html/||Stub page PHP code
 |-
-|templates/stub.tpl||Stub page Smarty/HTML code
+|stub.tpl||html/templates/||Stub page Smarty/HTML code
 |-
-|templates_c/||Smarty working directory
+|templates/||html/||Smarty templates (HTML/Smarty code)
 |-
-|update.php||Update script
+|templates_c/||html/||Smarty working directory
 |-
-|scripts/wificountries.php||Source of array of wifi channels/countries
+|update.php||html/||Update script
+|-
+|wificountries.php||html/scripts/||Source of array of wifi channels/countries
 |}
 
 === Files in /git ===
