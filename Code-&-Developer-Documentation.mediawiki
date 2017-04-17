@@ -4,7 +4,7 @@ __TOC__
 
 This document is intended to provide information about the code and structure of RaspiPass for any developers seeking to improve or fork the project. Every effort will be made to keep this document up-to-date, but documentation is always a dislike of mine, and ends up with a low priority. If you do find any out of date information, hopefully the information here will allow you infer what you need.
 
---Please note this document may contain information about features currently in testing - updating post-release is ---hard--- -- 😄 
+''Please note this document may contain information about features currently in testing - updating post-release is '''hard''' ''😄 
 
 = About RaspiPass =
 
