@@ -4,6 +4,8 @@ __TOC__
 
 This document is intended to provide information about the code and structure of RaspiPass for any developers seeking to improve or fork the project. Every effort will be made to keep this document up-to-date, but documentation is always a dislike of mine, and ends up with a low priority. If you do find any out of date information, hopefully the information here will allow you infer what you need.
 
+**Please note this document may contain information about features currently in testing - updating post-release is ***hard*** ** 😄 
+
 = About RaspiPass =
 
 At its core, RaspiPass is a glorified BASH script. The addition of a Web GUI has necessitated the inclusion of three more languages (PHP, CSS, HTML), complicating the overall structure of the project.
@@ -60,6 +62,8 @@ These files are locked down either to maintain device/network security, or becau
 |-
 |clear_logs.sh||Script for clearing common logs
 |-
+|crontab||Custom cronjob for root-executed jobs. Appended to root crontab after RaspiPass cron generation
+|-
 |firewall.rules||Firewall rules read on network start
 |-
 |iptables.sh||Script for setting iptables rules before export to firewall.rules
@@ -67,30 +71,91 @@ These files are locked down either to maintain device/network security, or becau
 |raspipass||The actual RaspiPass script
 |}
 === Files in /var/www/html ===
-All web GUI files are listed below, with the exception of the /var/www/html/tab-content/ folder, which is an as-is snippet that I'm scared to touch.
+All relevant web GUI files and folders are listed below.
 
 {|
 !File
 !Description
 |-
-|index.php||Main web GUI page
+|admintasks.php||Administrative tasks tab PHP code
+|-
+|templates/admintasks.tpl||Administrative tasks tab Smarty/HTML code
+|-
+|buttons/||Folder containing button images
+|-
+|cache/||Smarty system folder
+|-
+|config/||Smarty system folder
+|-
+|config.php||Configuration tab PHP code
+|-
+|templates/config.tpl||Configuration tab Smarty/HTML code
+|-
+|error.php||Error page PHP code
+|-
+|scripts/errordirect.php||Externally-sourced rendering error handling for Smarty
+|-
+|templates/error.tpl||Error page Smarty/HTML code
+|-
+|templates/footer_common.tpl||Footer Smarty/HTML code for external sourcing
+|-
+|templates/header_common.tpl||Header Smarty/HTML code for external sourcing
+|-
+|head_menu.php||Head menu frame PHP code
+|-
+|templates/head_menu.tpl||Head menu frame Smarty/HTML code
+|-
+|home.php||Front page PHP code
+|-
+|templates/home.tpl||Front page Smarty/HTML code
+|-
+|.htaccess||Used to set options for site viewing (mainly no caching)
+|-
+|index.php||Main page PHP code
+|-
+|templates/index.tpl||Main page Smarty/HTML code
+|-
+|scripts/locales.php||Script to fetch available system locales and identify current locale
 |-
 |logo.png||Raspipass logo
+|-
+|logviewer.php||Log viewer tab PHP code
+|-
+|templates/logviewer.tpl||Log viewer tab Smarty/HTML code
+|-
+|maclist.php||MAC address list tab PHP code
+|-
+|templates/maclist.tpl||MAC address list tab Smarty/HTML code
 |-
 |raspipass.css||RaspiPass style sheet
 |-
 |reboot.php||Reboot script
 |-
-|save_config.php||Script called to save config in web GUI
+|save_config.php||Script called to save config in web GUIsave_config.php
 |-
 |save_maclist.php||Script for saving MAC address/SSD list
 |-
+|set_locale.php||PHP script for setting system locale
+|-
+|setup.php||Contains Smarty configuration
+|-
 |shutdown.php||Shutdown script
+|-
+|smarty/||Directory containing Smarty
 |-
 |start_ap.php||Script for manually raising StreetPass Relay AP
 |-
+|stub.php||Stub page PHP code
+|-
+|templates/stub.tpl||Stub page Smarty/HTML code
+|-
+|templates_c/||Smarty working directory
+|-
 |update.php||Update script
+|-
+|scripts/wificountries.php||Source of array of wifi channels/countries
 |}
+
 === Files in /git ===
 /git contains the active mirror copies of the above /raspipass, /raspi_secure and /var/www/html directories in fully-editable form (777 permissions), as well as the files below. For ease of editing (given the various file permissions in the 'live' directories) it's recommended to edit within the /git directory and then run the /git/scripts/copy_to_sysdirs.sh script as root to test.
 {|
